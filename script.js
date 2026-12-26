@@ -26,10 +26,40 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     facade.addEventListener('click', loadVideo);
     facade.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        loadVideo();
-      }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); loadVideo(); }
     });
   }
+
+  // دکمه بازگشت به بالا (خودکار ساخته می‌شود)
+  if (!document.querySelector('.back-top')) {
+    const btn = document.createElement('button');
+    btn.className = 'back-top';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'بازگشت به بالای صفحه');
+    btn.innerHTML = '↑';
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    document.body.appendChild(btn);
+
+    const onScroll = () => btn.classList.toggle('show', window.scrollY > 400);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // اشتراک‌گذاری بومی (Web Share API) — روی دکمه‌های data-share
+  document.querySelectorAll('[data-share]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const data = {
+        title: document.title,
+        text: btn.dataset.share || document.title,
+        url: location.href
+      };
+      if (navigator.share) {
+        try { await navigator.share(data); } catch (_) {}
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(location.href);
+        btn.textContent = 'لینک کپی شد ✓';
+        setTimeout(() => (btn.textContent = 'اشتراک‌گذاری'), 1800);
+      }
+    });
+  });
 });
