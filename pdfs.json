@@ -1,0 +1,29 @@
+{
+  "updated": "2025-12-26",
+  "grades": {
+    "honar-10": {
+      "title": "هنرستان دهم — هوش مصنوعی و مدل‌سازی",
+      "modules": [
+        {
+          "id": 1,
+          "title": "پودمان اول — آشنایی با هوش مصنوعی و تاریخچه",
+          "items": [
+            { "title": "جزوه جلسه ۱ — آشنایی با هوش مصنوعی و تاریخچه", "file": "pdfs/honar-10/honar-10-p1-j1.pdf?v=1" },
+            { "title": "جزوه جلسه ۲", "file": "pdfs/honar-10/honar-10-p1-j2.pdf?v=1" },
+            { "title": "جزوه جلسه ۳", "file": "pdfs/honar-10/honar-10-p1-j3.pdf?v=1" },
+            { "title": "جزوه جلسه ۴", "file": "pdfs/honar-10/honar-10-p1-j4.pdf?v=1" },
+            { "title": "جزوه جلسه ۵", "file": "pdfs/honar-10/honar-10-p1-j5.pdf?v=1" }
+          ]
+        }
+      ]
+    },
+    "honar-11": { "title": "هنرستان یازدهم", "modules": [] },
+    "honar-12": { "title": "هنرستان دوازدهم", "modules": [] },
+    "farsi-7":  { "title": "فارسی و نگارش هفتم", "modules": [] },
+    "farsi-8":  { "title": "فارسی و نگارش هشتم", "modules": [] },
+    "farsi-9":  { "title": "فارسی و نگارش نهم", "modules": [] },
+    "farsi-10": { "title": "فارسی دهم", "modules": [] },
+    "farsi-11": { "title": "فارسی یازدهم", "modules": [] },
+    "farsi-12": { "title": "فارسی دوازدهم", "modules": [] }
+  }
+}
