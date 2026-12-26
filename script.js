@@ -26,11 +26,14 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     facade.addEventListener('click', loadVideo);
     facade.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); loadVideo(); }
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        loadVideo();
+      }
     });
   }
 
-  // دکمه بازگشت به بالا (خودکار ساخته می‌شود)
+  // دکمه بازگشت به بالا
   if (!document.querySelector('.back-top')) {
     const btn = document.createElement('button');
     btn.className = 'back-top';
@@ -45,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
     onScroll();
   }
 
-  // اشتراک‌گذاری بومی (Web Share API) — روی دکمه‌های data-share
+  // اشتراک‌گذاری بومی
   document.querySelectorAll('[data-share]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const data = {
@@ -57,8 +60,9 @@ document.addEventListener('DOMContentLoaded', () => {
         try { await navigator.share(data); } catch (_) {}
       } else if (navigator.clipboard) {
         await navigator.clipboard.writeText(location.href);
+        const old = btn.textContent;
         btn.textContent = 'لینک کپی شد ✓';
-        setTimeout(() => (btn.textContent = 'اشتراک‌گذاری'), 1800);
+        setTimeout(() => (btn.textContent = old), 1800);
       }
     });
   });
